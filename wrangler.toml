@@ -6,4 +6,4 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "2dqueen-db"
-database_id = "REPLACE_WITH_NEW_D1_DATABASE_ID"
+database_id = "3a11a771-2edd-4371-b3ff-e89ae296b902"
