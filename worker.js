@@ -2334,6 +2334,25 @@ body{
   }
 }
 
+
+/* 2DQUEEN royal purple theme */
+html,body{background:#160b24;color:#fff4dc;}
+.app{background:radial-gradient(ellipse at 50% 12%,#69418a 0%,transparent 48%),linear-gradient(145deg,#301747,#160b24 70%,#35204b);color:#fff4dc;}
+.app>div:first-child{color:#ead9f5!important;}
+.brand-queen,.brand-2,.brand-d{color:#f3d17e;}
+.hero{background:transparent;}
+.hero::after{height:2px;left:8%;right:8%;background:linear-gradient(90deg,transparent,#d6ae55,transparent);}
+.digit-one{color:#e5c4ff;}.digit-two{color:#f3d17e;}
+.no-result,.date-time{color:#f5e4b7;}
+.value-card,.round,.history-btn{background:#29163e;color:#fff4dc;border:1px solid #c6a052;box-shadow:0 4px 16px #10071b66;}
+.value-item:first-child{border-color:#795c88;}
+.value-label,.history-btn{color:#f3d17e;}
+.value-number{color:#fff4dc;}
+.round.green,.round.yellow,.round.blue{border-color:#c6a052;}
+.round.green .round-time,.round.yellow .round-time,.round.blue .round-time{color:#f3d17e;}
+.round-digit-one{color:#e5c4ff;}.round-digit-two{color:#f3d17e;}
+.bottom-wave{height:2px;left:8%;right:8%;background:linear-gradient(90deg,transparent,#d6ae55,transparent);}
+
 </style>
 
 </head>
