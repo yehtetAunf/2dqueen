@@ -1,0 +1,1 @@
+Create a new D1 database named 2dqueen-db. Replace database_id in wrangler.toml. Set ADMIN_PASSWORD as a Worker secret. Deploy worker.js. User: / ; Admin: /admin. APK_URL is optional. Database tables initialize automatically. Source uses one admin password, not separate owner/admin roles. No live deployment tested.

@@ -1,0 +1,9 @@
+name = "2dqueen"
+main = "worker.js"
+compatibility_date = "2026-08-15"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "2dqueen-db"
+database_id = "REPLACE_WITH_NEW_D1_DATABASE_ID"
