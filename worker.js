@@ -2361,7 +2361,7 @@ html,body{background:#160b24;color:#fff4dc;}
 <body>
 
 <div class="app">
-<div style="text-align:center;font-size:11px;padding:5px;color:#7950a3">Market-derived and admin-entered results · Not official SET</div>
+
 
 
 <section class="live-header">
