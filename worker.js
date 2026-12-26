@@ -1,8 +1,8 @@
 // ============================================================
-// 2DQUEEN — Cloudflare Worker + D1
+// 2D GODEN QUEEN — Cloudflare Worker + D1
 // Crypto Live SET / VALUE + Live 2D
 //
-// 3 Rounds: 11 AM / 3 PM / 8 PM
+// 6 Rounds: 11 AM / 1 PM / 3 PM / 5 PM / 7 PM / 9 PM
 //
 // Admin:
 // Round ရွေး -> SET/VALUE ထည့် -> AUTO 2D
@@ -16,8 +16,11 @@
 
 const ROUNDS = [
   { time: "11:00 AM", minutes: 660, id: "r1100", color: "green" },
-  { time: "03:00 PM", minutes: 900, id: "r1500", color: "yellow" },
-  { time: "08:00 PM", minutes: 1200, id: "r2000", color: "blue" }
+  { time: "01:00 PM", minutes: 780, id: "r1300", color: "yellow" },
+  { time: "03:00 PM", minutes: 900, id: "r1500", color: "blue" },
+  { time: "05:00 PM", minutes: 1020, id: "r1700", color: "green" },
+  { time: "07:00 PM", minutes: 1140, id: "r1900", color: "yellow" },
+  { time: "09:00 PM", minutes: 1260, id: "r2100", color: "blue" }
 ];
 
 
@@ -331,7 +334,7 @@ if (
 
 
       return new Response(
-        "2DQUEEN Error: " +
+        "2D GODEN QUEEN Error: " +
         error.message,
         {
           status: 500,
@@ -488,7 +491,7 @@ function valid2D(value) {
 // Small inline Queen flag used while a round result is not released yet.
 function queenFlagMarkup() {
   return `
-    <span class="round-flag" aria-label="2DQUEEN">
+    <span class="round-flag" aria-label="2D GODEN QUEEN">
       👑
     </span>`;
 }
@@ -1071,7 +1074,7 @@ async function fetchLiveMarket() {
               "application/json",
 
             "User-Agent":
-              "2DQUEEN/2.0"
+              "2D-GODEN-QUEEN/2.0"
           },
 
           cf: {
@@ -1347,7 +1350,7 @@ async function getLiveState(DB) {
 
 
   // ==========================================================
-  // CHECK ALL 3 ROUNDS
+  // CHECK ALL 6 ROUNDS
   // ==========================================================
 
   for (
@@ -1629,7 +1632,7 @@ async function mainPage(DB) {
 <meta name="viewport"
 content="width=device-width,initial-scale=1,maximum-scale=1">
 
-<title>2DQUEEN</title>
+<title>2D GODEN QUEEN</title>
 
 
 <style>
@@ -1685,11 +1688,11 @@ body{
 }
 
 .brand-queen{
-  color:#7950a3;
+  color:#b91c1c;
 }
 
 .brand-2{
-  color:#8b5bb5;
+  color:#dc2626;
 }
 
 .brand-d{
@@ -1872,7 +1875,7 @@ body{
 
 
 .digit-one{
-  color:#7950a3;
+  color:#b91c1c;
 }
 
 
@@ -1956,13 +1959,13 @@ body{
     );
 
   border-top-color:
-    #315fd4;
+    #b91c1c;
 
   border-right-color:
-    #8b42db;
+    #dc2626;
 
   border-bottom-color:
-    #315fd4;
+    #b91c1c;
 
   animation:
     resultSpin
@@ -2134,7 +2137,7 @@ body{
 
 
 .round.green{
-  border-color:#7950a3;
+  border-color:#b91c1c;
 }
 
 
@@ -2144,7 +2147,7 @@ body{
 
 
 .round.blue{
-  border-color:#7950a3;
+  border-color:#b91c1c;
 }
 
 
@@ -2161,7 +2164,7 @@ body{
 .round.green
 .round-time{
 
-  color:#7950a3;
+  color:#b91c1c;
 }
 
 
@@ -2175,7 +2178,7 @@ body{
 .round.blue
 .round-time{
 
-  color:#8b5bb5;
+  color:#dc2626;
 }
 
 
@@ -2201,7 +2204,7 @@ body{
 }
 
 .round-digit-one{
-  color:#7950a3;
+  color:#b91c1c;
 }
 
 .round-digit-two{
@@ -2335,22 +2338,22 @@ body{
 }
 
 
-/* 2DQUEEN royal purple theme */
-html,body{background:#160b24;color:#fff4dc;}
-.app{background:radial-gradient(ellipse at 50% 12%,#69418a 0%,transparent 48%),linear-gradient(145deg,#301747,#160b24 70%,#35204b);color:#fff4dc;}
-.app>div:first-child{color:#ead9f5!important;}
+/* 2D GODEN QUEEN royal red theme */
+html,body{background:#30070b;color:#fff4dc;}
+.app{background:radial-gradient(ellipse at 50% 12%,#991b1b 0%,transparent 48%),linear-gradient(145deg,#650d15,#30070b 70%,#78131b);color:#fff4dc;}
+.app>div:first-child{color:#ffe0e0!important;}
 .brand-queen,.brand-2,.brand-d{color:#f3d17e;}
 .hero{background:transparent;}
 .hero::after{height:2px;left:8%;right:8%;background:linear-gradient(90deg,transparent,#d6ae55,transparent);}
-.digit-one{color:#e5c4ff;}.digit-two{color:#f3d17e;}
+.digit-one{color:#ffcaca;}.digit-two{color:#f3d17e;}
 .no-result,.date-time{color:#f5e4b7;}
-.value-card,.round,.history-btn{background:#29163e;color:#fff4dc;border:1px solid #c6a052;box-shadow:0 4px 16px #10071b66;}
-.value-item:first-child{border-color:#795c88;}
+.value-card,.round,.history-btn{background:#4b0b12;color:#fff4dc;border:1px solid #c6a052;box-shadow:0 4px 16px #22040766;}
+.value-item:first-child{border-color:#a64b50;}
 .value-label,.history-btn{color:#f3d17e;}
 .value-number{color:#fff4dc;}
 .round.green,.round.yellow,.round.blue{border-color:#c6a052;}
 .round.green .round-time,.round.yellow .round-time,.round.blue .round-time{color:#f3d17e;}
-.round-digit-one{color:#e5c4ff;}.round-digit-two{color:#f3d17e;}
+.round-digit-one{color:#ffcaca;}.round-digit-two{color:#f3d17e;}
 .bottom-wave{height:2px;left:8%;right:8%;background:linear-gradient(90deg,transparent,#d6ae55,transparent);}
 
 </style>
@@ -2368,7 +2371,7 @@ html,body{background:#160b24;color:#fff4dc;}
 
 <div class="brand">
 
-<span class="brand-queen">👑 2DQUEEN</span>
+<span class="brand-queen">👑 2D GODEN QUEEN</span>
 
 </div>
 
@@ -2588,6 +2591,10 @@ onclick="location.href='/history'"
 
 
 <script>
+
+const ROUNDS = ${JSON.stringify(ROUNDS)};
+function roundReleaseSeconds(round){ return round.minutes * 60; }
+function getCurrentSeconds(){ const parts = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Yangon",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date(estimatedServerNow())); const n = k => Number(parts.find(p => p.type === k).value); return n("hour")*3600+n("minute")*60+n("second"); }
 
 const LIVE_REFRESH_MS =
   ${LIVE_REFRESH_MS};
@@ -3059,7 +3066,7 @@ function updateRoundCards(
   nowSeconds = getCurrentSeconds()
 ){
 
-  const ids = ["r1100", "r1500", "r2000"];
+  const ids = ROUNDS.map(r => r.id);
 
 
   for (
@@ -3092,7 +3099,7 @@ function updateRoundCards(
         const released = round && nowSeconds >= roundReleaseSeconds(round);
         element.innerHTML = released
           ? '<span class="round-empty">--</span>'
-          : '<span class="round-flag" aria-label="2DQUEEN">' +
+          : '<span class="round-flag" aria-label="2D GODEN QUEEN">' +
             '👑</span>';
       }
     }
@@ -3497,7 +3504,7 @@ function adminLoginPage(
 content="width=device-width,initial-scale=1">
 
 <title>
-2DQUEEN Admin
+2D GODEN QUEEN Admin
 </title>
 
 
@@ -3509,7 +3516,7 @@ content="width=device-width,initial-scale=1">
 
 body{
   margin:0;
-  background:#eee8f5;
+  background:#fff0f0;
   font-family:Arial;
 }
 
@@ -3558,7 +3565,7 @@ body{
 
   text-align:center;
 
-  color:#7950a3;
+  color:#b91c1c;
 
   font-size:27px;
 
@@ -3627,7 +3634,7 @@ button{
 
   margin-top:20px;
 
-  background:#7950a3;
+  background:#b91c1c;
 
   color:#fff;
 
@@ -3644,7 +3651,7 @@ button{
 
   margin-top:20px;
 
-  color:#8b5bb5;
+  color:#dc2626;
 
   text-decoration:none;
 
@@ -3666,7 +3673,7 @@ button{
 
 
 <div class="logo">
-2DQUEEN 👑
+2D GODEN QUEEN 👑
 </div>
 
 
@@ -3716,7 +3723,7 @@ href="/"
 class="home"
 >
 
-← Back to 2DQUEEN
+← Back to 2D GODEN QUEEN
 
 </a>
 
@@ -3983,7 +3990,7 @@ href="/admin?date=${encodeURIComponent(selectedDate)}&round=${encodeURIComponent
 content="width=device-width,initial-scale=1">
 
 <title>
-2DQUEEN Admin
+2D GODEN QUEEN Admin
 </title>
 
 
@@ -4025,7 +4032,7 @@ body{
 .header{
 
   background:
-    #7950a3;
+    #b91c1c;
 
   color:#fff;
 
@@ -4123,7 +4130,7 @@ select{
   text-align:center;
 
   color:
-    #7950a3;
+    #b91c1c;
 
   background:
     #f3fff7;
@@ -4192,12 +4199,12 @@ select{
 
 
 .save{
-  background:#7950a3;
+  background:#b91c1c;
 }
 
 
 .publish{
-  background:#7950a3;
+  background:#b91c1c;
 }
 
 
@@ -4229,9 +4236,9 @@ select{
 
   border-bottom:
     2px solid
-    #7950a3;
+    #b91c1c;
 
-  color:#7950a3;
+  color:#b91c1c;
 
   font-size:19px;
 
@@ -4269,7 +4276,7 @@ select{
 .schedule-time{
 
   color:
-    #8b5bb5;
+    #dc2626;
 
   font-size:17px;
 
@@ -4349,7 +4356,7 @@ select{
     #edf6fc;
 
   color:
-    #8b5bb5;
+    #dc2626;
 
   text-decoration:none;
 
@@ -4397,7 +4404,7 @@ select{
 
 .home{
 
-  color:#8b5bb5;
+  color:#dc2626;
 
   background:#edf6fc;
 }
@@ -4451,7 +4458,7 @@ select{
 
 <div class="header">
 
-2DQUEEN ADMIN 👑
+2D GODEN QUEEN ADMIN 👑
 
 </div>
 
@@ -4664,7 +4671,7 @@ formnovalidate
 
 
 <!-- =========================================================
-     ADD OLD HISTORY — 3 ROUNDS ONLY
+     ADD OLD HISTORY — 6 ROUNDS ONLY
 ========================================================= -->
 
 <div
@@ -4679,7 +4686,7 @@ style="
 
 <div
 style="
-  color:#8b5bb5;
+  color:#dc2626;
   font-size:26px;
   font-weight:900;
   margin-bottom:18px;
@@ -5570,7 +5577,7 @@ function adminRedirect(
 
 // ============================================================
 // SAVE OLD HISTORY
-// 3 Rounds only: 11AM / 3PM / 8PM
+// 6 Rounds: 11AM / 1PM / 3PM / 5PM / 7PM / 9PM
 // ============================================================
 
 async function saveOldHistory(
@@ -5773,8 +5780,11 @@ async function historyPage(DB) {
         result_date DESC,
         CASE round_time
           WHEN '11:00 AM' THEN 1
-          WHEN '03:00 PM' THEN 2
-          WHEN '08:00 PM' THEN 3
+          WHEN '01:00 PM' THEN 2
+          WHEN '03:00 PM' THEN 3
+          WHEN '05:00 PM' THEN 4
+          WHEN '07:00 PM' THEN 5
+          WHEN '09:00 PM' THEN 6
           ELSE 99
         END
     `).all();
@@ -5880,22 +5890,22 @@ ${escapeHtml(grouped[date][round.time] || "--")}
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2DQUEEN History</title>
+<title>2D GODEN QUEEN History</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#eee8f5;color:#111}
+body{margin:0;font-family:Arial;background:#fff0f0;color:#111}
 .page{max-width:480px;min-height:100vh;margin:auto;background:#fff}
-.header{background:#7950a3;color:#fff;min-height:66px;display:flex;align-items:center;padding:0 18px}
+.header{background:#b91c1c;color:#fff;min-height:66px;display:flex;align-items:center;padding:0 18px}
 .back{font-size:34px;margin-right:15px;cursor:pointer}
 .title{font-size:20px;font-weight:900}
 .content{padding:16px}
 .day{margin-bottom:20px;background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.08);padding:15px}
-.date{color:#8b5bb5;font-size:19px;font-weight:900;margin-bottom:14px}
+.date{color:#dc2626;font-size:19px;font-weight:900;margin-bottom:14px}
 .rounds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .round{border:1.5px solid;border-radius:12px;padding:10px;text-align:center;background:#fff}
-.round.green{border-color:#7950a3}.round.yellow{border-color:#c6a052}.round.blue{border-color:#7950a3}
+.round.green{border-color:#b91c1c}.round.yellow{border-color:#c6a052}.round.blue{border-color:#b91c1c}
 .time{font-size:12px;font-weight:800;margin-bottom:5px}
-.round.green .time{color:#7950a3}.round.yellow .time{color:#98701e}.round.blue .time{color:#8b5bb5}
+.round.green .time{color:#b91c1c}.round.yellow .time{color:#98701e}.round.blue .time{color:#dc2626}
 .number{font-size:27px;font-weight:900}
 .empty{text-align:center;color:#999;padding:80px 20px}
 </style>
@@ -5904,7 +5914,7 @@ body{margin:0;font-family:Arial;background:#eee8f5;color:#111}
 <div class="page">
 <div class="header">
 <div class="back" onclick="location.href='/'">‹</div>
-<div class="title">2DQUEEN HISTORY 👑</div>
+<div class="title">2D GODEN QUEEN HISTORY 👑</div>
 </div>
 <div class="content">
 ${cards || `<div class="empty">No history data yet.</div>`}
