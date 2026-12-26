@@ -2,7 +2,7 @@
 // 2D GODEN QUEEN — Cloudflare Worker + D1
 // Crypto Live SET / VALUE + Live 2D
 //
-// 6 Rounds: 11 AM / 1 PM / 3 PM / 5 PM / 7 PM / 9 PM
+// 6 Rounds: 10 AM / 11 AM / 3 PM / 5 PM / 7 PM / 9 PM
 //
 // Admin:
 // Round ရွေး -> SET/VALUE ထည့် -> AUTO 2D
@@ -15,8 +15,8 @@
 
 
 const ROUNDS = [
-  { time: "11:00 AM", minutes: 660, id: "r1100", color: "green" },
-  { time: "01:00 PM", minutes: 780, id: "r1300", color: "yellow" },
+  { time: "10:00 AM", minutes: 600, id: "r1000", color: "green" },
+  { time: "11:00 AM", minutes: 660, id: "r1100", color: "yellow" },
   { time: "03:00 PM", minutes: 900, id: "r1500", color: "blue" },
   { time: "05:00 PM", minutes: 1020, id: "r1700", color: "green" },
   { time: "07:00 PM", minutes: 1140, id: "r1900", color: "yellow" },
@@ -2105,7 +2105,7 @@ body{
 
   grid-template-columns:
     repeat(
-      3,
+      2,
       1fr
     );
 
@@ -5779,8 +5779,8 @@ async function historyPage(DB) {
       ORDER BY
         result_date DESC,
         CASE round_time
-          WHEN '11:00 AM' THEN 1
-          WHEN '01:00 PM' THEN 2
+          WHEN '10:00 AM' THEN 1
+          WHEN '11:00 AM' THEN 2
           WHEN '03:00 PM' THEN 3
           WHEN '05:00 PM' THEN 4
           WHEN '07:00 PM' THEN 5
@@ -5901,7 +5901,7 @@ body{margin:0;font-family:Arial;background:#fff0f0;color:#111}
 .content{padding:16px}
 .day{margin-bottom:20px;background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.08);padding:15px}
 .date{color:#dc2626;font-size:19px;font-weight:900;margin-bottom:14px}
-.rounds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rounds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .round{border:1.5px solid;border-radius:12px;padding:10px;text-align:center;background:#fff}
 .round.green{border-color:#b91c1c}.round.yellow{border-color:#c6a052}.round.blue{border-color:#b91c1c}
 .time{font-size:12px;font-weight:800;margin-bottom:5px}
