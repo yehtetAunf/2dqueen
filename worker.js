@@ -2,7 +2,7 @@
 // 2D GODEN QUEEN — Cloudflare Worker + D1
 // Crypto Live SET / VALUE + Live 2D
 //
-// 6 Rounds: 10 AM / 11 AM / 3 PM / 5 PM / 7 PM / 9 PM
+// 6 Rounds: 11 AM / 1 PM / 3 PM / 5 PM / 7 PM / 9 PM
 //
 // Admin:
 // Round ရွေး -> SET/VALUE ထည့် -> AUTO 2D
@@ -15,8 +15,8 @@
 
 
 const ROUNDS = [
-  { time: "10:00 AM", minutes: 600, id: "r1000", color: "green" },
-  { time: "11:00 AM", minutes: 660, id: "r1100", color: "yellow" },
+  { time: "11:00 AM", minutes: 660, id: "r1100", color: "green" },
+  { time: "01:00 PM", minutes: 780, id: "r1300", color: "yellow" },
   { time: "03:00 PM", minutes: 900, id: "r1500", color: "blue" },
   { time: "05:00 PM", minutes: 1020, id: "r1700", color: "green" },
   { time: "07:00 PM", minutes: 1140, id: "r1900", color: "yellow" },
@@ -3087,7 +3087,7 @@ function updateRoundCards(
         results?.[id] ||
         "";
 
-      if (/^\d{2}$/.test(String(value))) {
+      if (/^[0-9]{2}$/.test(String(value))) {
         element.innerHTML =
           '<span class="round-digit round-digit-one">' +
           String(value)[0] +
@@ -3142,7 +3142,7 @@ function renderState(
     data.resultHold &&
     data.resultHold.active &&
     data.resultHold.round_time &&
-    /^\d{2}$/.test(String(data.resultHold.result || "").trim())
+    /^[0-9]{2}$/.test(String(data.resultHold.result || "").trim())
   ) {
     // Normalize all supported round-time formats before matching.
     // The previous code used /\\s/g, which matches a literal "\\s"
@@ -3151,8 +3151,8 @@ function renderState(
       String(value || "")
         .trim()
         .toUpperCase()
-        .replace(/\s+/g, "")
-        .replace(/\./g, ":");
+        .replace(/\\s+/g, "")
+        .replace(/\\./g, ":");
 
     const holdTime = normalizeRoundTime(data.resultHold.round_time);
 
@@ -5225,13 +5225,13 @@ async function saveSchedule(
           excluded.auto_publish,
 
         manual_publish =
-          0,
+          publish_controls.manual_publish,
 
         suppressed =
           0,
 
         published_at =
-          NULL,
+          publish_controls.published_at,
 
         updated_at =
           CURRENT_TIMESTAMP
@@ -5779,8 +5779,8 @@ async function historyPage(DB) {
       ORDER BY
         result_date DESC,
         CASE round_time
-          WHEN '10:00 AM' THEN 1
-          WHEN '11:00 AM' THEN 2
+          WHEN '11:00 AM' THEN 1
+          WHEN '01:00 PM' THEN 2
           WHEN '03:00 PM' THEN 3
           WHEN '05:00 PM' THEN 4
           WHEN '07:00 PM' THEN 5
